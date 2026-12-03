@@ -1,0 +1,39 @@
+active
+is-active EventLog: 0
+inactive
+is-active banixnosuch: 3
+enabled
+is-enabled eventlog.service: 0
+Failed to get unit file state for banixnosuch.service: No such file or directory
+is-enabled banixnosuch: 1
+active
+is-failed EventLog: 1
+ActiveState=active
+LoadState=loaded
+Id=EventLog.service
+LoadState=not-found
+enabled
+Unit banixnosuch.service could not be found.
+status banixnosuch: 4
+status EventLog: 0
+     Active: active (running)
+ok status heading
+ok list-units pattern
+EventLog.service enabled
+0 loaded units listed. Pass --all to see loaded but inactive units, too.
+To show all installed unit files use 'systemctl list-unit-files'.
+Unknown command verb 'frobnicate'.
+frobnicate: 1
+Too few arguments.
+start without unit: 1
+Failed to start banixnosuch.service: Unit banixnosuch.service not found.
+start banixnosuch: 5
+-- No entries --
+journalctl -u banixnosuch: 0
+Failed to parse timestamp: bad
+journalctl --since bad: 1
+journalctl: invalid option -- 'z'
+journalctl -z: 1
+ok short-iso
+2
+3
