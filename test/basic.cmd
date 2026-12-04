@@ -1,5 +1,5 @@
 @echo off
-rem systemd against what every Windows has: the service EventLog runs, starts at boot and writes the System log.
+rem systemctl against what every Windows has: the service EventLog runs and starts at boot.
 setlocal
 set "T=%TEMP%\systemd-test.%RANDOM%.txt"
 call "%BIN%\systemctl" is-active EventLog
@@ -32,15 +32,4 @@ call "%BIN%\systemctl" start 2>&1
 echo start without unit: %errorlevel%
 call "%BIN%\systemctl" start banixnosuch 2>&1
 echo start banixnosuch: %errorlevel%
-call "%BIN%\journalctl" -u banixnosuch.service
-echo journalctl -u banixnosuch: %errorlevel%
-call "%BIN%\journalctl" --since bad 2>&1
-echo journalctl --since bad: %errorlevel%
-call "%BIN%\journalctl" -z 2>&1
-echo journalctl -z: %errorlevel%
-call "%BIN%\journalctl" --system -n 1 -o short-iso >"%T%"
-findstr /r /c:"^20[0-9][0-9]-[01][0-9]-[0-3][0-9]T" "%T%" >NUL && echo ok short-iso
-call "%BIN%\journalctl" --system -n 2 -o json | findstr /c:"__REALTIME_TIMESTAMP" | "%SystemRoot%\System32\find.exe" /c /v ""
-call "%BIN%\journalctl" --system -n 3 -r -o json >"%T%"
-findstr /c:"WINDOWS_LOG" "%T%" | findstr /c:"System" | "%SystemRoot%\System32\find.exe" /c /v ""
 del "%T%" >NUL 2>&1

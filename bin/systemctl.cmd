@@ -110,7 +110,7 @@
 
 @rem arg: --version
 :arg[--version]
-@echo %~n0 (banix) 0.1
+@echo %~n0 (banix) 0.2.0
 @call :.sy.clean&@goto .argp.stop
 
 @rem main(): N in env:ERRORLEVEL

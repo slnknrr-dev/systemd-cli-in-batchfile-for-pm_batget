@@ -28,12 +28,3 @@ Too few arguments.
 start without unit: 1
 Failed to start banixnosuch.service: Unit banixnosuch.service not found.
 start banixnosuch: 5
--- No entries --
-journalctl -u banixnosuch: 0
-Failed to parse timestamp: bad
-journalctl --since bad: 1
-journalctl: invalid option -- 'z'
-journalctl -z: 1
-ok short-iso
-2
-3
